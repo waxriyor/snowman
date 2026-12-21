@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTIC 01 — Qishki Kiyimlar Do'koni</title>
+    <!-- 4-rasmdagi Old Money / Editorial kontrast va italic shriftlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=Oswald:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <!-- O'zingiz ulaydigan Tailwind CSS fayli -->
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="output.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-display italic text-slate-100 bg-slate-950 overflow-x-hidden selection:bg-sky-300 selection:text-slate-950">
+
+    <!-- =========================================================
+         ORQA FON VIDEO (O'ZINGIZNING VIDEONGIZNI SHU YERGA QO'YING)
+         Quyidagi <video> ichidagi <source src=""> manzilini almashtiring.
+         Saytning 4 tomonida (tepa, past, chap, o'ng) ramka ochiq bo'lgani
+         uchun ushbu video fon to'liq ko'rinib turadi.
+         ========================================================= -->
+    <div class="fixed inset-0 -z-30 pointer-events-none overflow-hidden bg-slate-950">
+        <video
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="https://pngimg.com/uploads/snow/snow_PNG8345.png"
+            class="w-full h-full object-cover scale-105 brightness-75 contrast-110"
+        >
+            <!-- BU YERGA O'Z VIDEO FAYLINGIZ YOKI URL MANZILINI KIRITING -->
+            <source src="Новая папка/_Peaceful Morning Winter Sunrise_ Relaxing, Peaceful Soothing Instrumental Music by Tim Janis.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-900/35 to-slate-950/75"></div>
+    </div>
+
+    
+    <!-- =========================================================
+         1-RASM: LIQUID GLASS NAVBAR (Logo joyi + 6 menyu + Qidiruv)
+         ========================================================= -->
+    <header class="sticky top-2 sm:top-4 z-50 px-2 sm:px-5 lg:px-8">
+        <nav class="max-w-7xl mx-auto rounded-2xl bg-slate-900/35 backdrop-blur-2xl border border-white/25 shadow-[0_12px_40px_rgba(2,6,23,0.45)] transition-all duration-500">
+            <div class="px-3 sm:px-6 h-16 lg:h-20 flex items-center justify-between gap-3">
+
+                <!-- LOGO (O'zingiz kiritasiz: src="" ichiga rasm manzilini qo'ying) -->
+                <a href="#hero" class="flex items-center gap-2.5 shrink-0 group">
+                    <img
+                        src="Новая папка/icon.jpg"
+                        alt="Brand Logo"
+                        class="h-9 w-9 sm:h-10 sm:w-10 rounded-xl object-cover bg-white/15 border border-white/35 transition-all duration-500 ease-out group-hover:scale-110 group-hover:rotate-6"
+                    >
+                    <span class="font-script text-2xl sm:text-3xl text-white tracking-wide transition-transform duration-300 group-hover:translate-x-0.5">
+                        Artic
+                    </span>
+                </a>
+
+                <!-- 6 TA MENYU (Desktop-first & responsive) -->
+                <ul class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm uppercase tracking-widest italic">
+                    <li>
+                        <a href="#hero" class="px-3 py-2 rounded-lg bg-white/15 text-white border border-white/20 transition-all duration-300 hover:bg-white/25 hover:-translate-y-0.5">
+                            01. Kolleksiya
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#katalog" class="px-3 py-2 rounded-lg text-slate-200/90 transition-all duration-300 hover:text-white hover:bg-white/15 hover:-translate-y-0.5">
+                            02. Kurtkalar
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#katalog" class="px-3 py-2 rounded-lg text-slate-200/90 transition-all duration-300 hover:text-white hover:bg-white/15 hover:-translate-y-0.5">
+                            03. Etiklar
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#chegirmalar" class="px-3 py-2 rounded-lg text-sky-200 transition-all duration-300 hover:text-white hover:bg-sky-400/20 hover:-translate-y-0.5">
+                            04. Chegirma %
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#manifest" class="px-3 py-2 rounded-lg text-slate-200/90 transition-all duration-300 hover:text-white hover:bg-white/15 hover:-translate-y-0.5">
+                            05. Arktika
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#footer-aloqa" class="px-3 py-2 rounded-lg text-slate-200/90 transition-all duration-300 hover:text-white hover:bg-white/15 hover:-translate-y-0.5">
+                            06. Aloqa
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- QIDIRUV PANELI (Animatsiyali kengayish + filtr) -->
+                <div class="hidden md:flex items-center">
+                    <label class="relative group flex items-center">
+                        <input
+                            id="search-desktop"
+                            type="search"
+                            placeholder="Puffer, Parka, Boot..."
+                            class="w-44 xl:w-56 pl-9 pr-4 py-2 rounded-full text-xs xl:text-sm italic placeholder:italic placeholder:text-slate-300/75 text-white bg-white/10 border border-white/25 outline-none transition-all duration-500 focus:w-64 xl:focus:w-72 focus:bg-slate-950/60 focus:border-sky-300 focus:ring-4 focus:ring-sky-300/20"
+                        >
+                        <svg class="w-4 h-4 text-slate-300 absolute left-3 transition-all duration-300 group-focus-within:text-sky-300 group-focus-within:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </label>
+                </div>
+
+                <!-- MOBILE-FIRST IKONKALAR + HAMBURGER -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button id="mobile-search-toggle" type="button" aria-label="Qidiruv" class="p-2.5 rounded-xl bg-white/15 border border-white/25 text-white transition-all duration-300 hover:bg-white/25 active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                    <a href="#footer-aloqa" aria-label="Savatcha va aloqa" class="p-2.5 rounded-xl bg-white/15 border border-white/25 text-white transition-all duration-300 hover:bg-white/25 active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                    </a>
+                    <button id="hamburger-btn" type="button" aria-label="Menyu" class="p-2.5 rounded-xl bg-white/15 border border-white/25 text-white transition-all duration-300 hover:bg-sky-400/30 active:scale-95">
+                        <svg id="burger-open" class="w-5 h-5 block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="burger-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MOBIL MENYU VA QIDIRUV -->
+            <div id="mobile-drawer" class="hidden lg:hidden px-4 pb-5 pt-2 border-t border-white/15 space-y-2 bg-slate-950/55 backdrop-blur-2xl rounded-b-2xl">
+                <div class="relative mb-3">
+                    <input
+                        id="search-mobile"
+                        type="search"
+                        placeholder="Qishki kiyim qidirish..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm italic placeholder:text-slate-300/75 text-white bg-white/10 border border-white/25 outline-none transition-all duration-300 focus:border-sky-300 focus:ring-2 focus:ring-sky-300/30"
+                    >
+                    <svg class="w-4 h-4 text-slate-300 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <a href="#hero" class="block px-3.5 py-2.5 rounded-xl bg-white/15 text-sm italic hover:translate-x-1 transition-all">01. Kolleksiya</a>
+                <a href="#katalog" class="block px-3.5 py-2.5 rounded-xl text-sm italic hover:bg-white/10 hover:translate-x-1 transition-all">02. Kurtkalar</a>
+                <a href="#katalog" class="block px-3.5 py-2.5 rounded-xl text-sm italic hover:bg-white/10 hover:translate-x-1 transition-all">03. Etiklar</a>
+                <a href="#chegirmalar" class="block px-3.5 py-2.5 rounded-xl text-sm italic text-sky-200 hover:bg-white/10 hover:translate-x-1 transition-all">04. Chegirma %</a>
+                <a href="#manifest" class="block px-3.5 py-2.5 rounded-xl text-sm italic hover:bg-white/10 hover:translate-x-1 transition-all">05. Arktika</a>
+                <a href="#footer-aloqa" class="block px-3.5 py-2.5 rounded-xl text-sm italic hover:bg-white/10 hover:translate-x-1 transition-all">06. Aloqa</a>
+            </div>
+        </nav>
+    </header>
+ 
+    
+    <!-- =========================================================
+         SAYT RAMKASI: Tepa, past, chap va o'ngdan ochiq bo'lib,
+         orqa fondagi videoni ko'rsatib turadi.
+         ========================================================= -->
+    <main class="relative z-10 px-3 sm:px-6 lg:px-10 py-6 sm:py-10">
+        <div class="max-w-7xl mx-auto rounded-[2rem] bg-slate-900/45 backdrop-blur-xl border border-white/20 shadow-[0_24px_80px_rgba(0,0,0,0.55)] p-5 sm:p-8 lg:p-12 space-y-16">
+
+            <!-- 1-RASM: HERO QISM (Markazdagi yigit PNG URL orqali chaqirilgan) -->
+            <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <p class="text-xs uppercase tracking-[0.28em] text-sky-200/85 italic">
+                        [ NORDIC SERIES 04 // -40°C READY ]
+                    </p>
+                    <h1 class="font-editorial text-5xl sm:text-6xl xl:text-7xl font-bold italic leading-[0.95] text-white">
+                        Collection <br>
+                        <span class="font-display not-italic uppercase tracking-tight text-sky-200">Artic 01™</span>
+                    </h1>
+                    <p class="font-editorial text-lg sm:text-xl italic text-slate-200/90 leading-relaxed">
+                        <span class="font-script text-3xl text-sky-200 mr-1">Old Money</span>
+                        nafisligi va qutb texnologiyasi uyg'unligi.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#katalog" class="px-7 py-3.5 rounded-full bg-white text-slate-950 font-semibold italic uppercase tracking-wider text-sm transition-all duration-300 hover:bg-sky-200 hover:scale-105 active:scale-95">
+                            Add to Cart · $899.99
+                        </a>
+                        <span class="text-xs uppercase tracking-widest text-slate-300 italic">
+                            Size: S · M · L · XL
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Markazdagi qishki kiyimdagi yigit (PNG URL) -->
+                <div class="lg:col-span-7 relative flex items-center justify-center">
+                    <div class="relative w-full max-w-xl rounded-3xl bg-white/10 backdrop-blur-2xl border border-white/25 p-5 sm:p-8 overflow-hidden group">
+                        <div class="absolute -inset-10 bg-sky-300/15 blur-3xl rounded-full group-hover:bg-sky-200/25 transition-all duration-700"></div>
+                        <img
+                            src="Новая папка/5aba8eba33b916cbe58add9ce610333f.jpg"
+                            alt="Artic 01 qishki kiyimdagi yigit"
+                            class="relative z-10 w-full h-72 sm:h-96 object-contain drop-shadow-[0_24px_35px_rgba(0,0,0,0.65)] transition-all duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-2"
+                        >
+                        <div class="relative z-10 mt-4 flex items-center justify-between text-xs uppercase tracking-widest text-slate-200 border-t border-white/15 pt-3 italic">
+                            <span>Aurora Silver Shell</span>
+                            <span>01 / 08</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2-RASM: ASOSIY QISM — BLUR EFFEKTDAGI 8 TA BOX -->
+            <section id="katalog" class="space-y-7">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/15 pb-5">
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.25em] text-sky-200/80 italic">New Collection</p>
+                        <h2 class="font-editorial text-4xl sm:text-5xl font-bold italic text-white">
+                            8 ta Blur Kolleksiya Kartochkasi
+                        </h2>
+                    </div>
+                    <p id="search-status" class="text-xs sm:text-sm italic text-slate-300">
+                        8 ta model ko'rsatilmoqda
+                    </p>
+                </div>
+
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                    <!-- 1 -->
+                    <article data-name="aurora silver puffer jacket" class="product-card group rounded-3xl p-4 bg-white/10 backdrop-blur-2xl border border-white/20 transition-all duration-500 hover:bg-white/20 hover:border-sky-200/50 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(14,165,233,0.22)]">
+                        <div class="h-52 rounded-2xl bg-slate-950/35 flex items-center justify-center p-4 overflow-hidden">
+                            <img src="Новая папка/ygt.jpg" alt="Aurora Silver Puffer" class="h-full object-contain transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-2">
+                        </div>
+                        <div class="pt-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs text-sky-200 italic">
+                                <span>PUFFER</span>
+                                <span>-15%</span>
+                            </div>
+                            <h3 class="font-editorial text-2xl font-bold italic text-white">Aurora Silver</h3>
+                            <p class="text-xs text-slate-300 italic">Reflective down parka</p>
+                            <p class="pt-2 text-sm font-semibold italic text-white">$899.99</p>
+                        </div>
+                    </article>
+
+                    <!-- 2 -->
+                    <article data-name="orbit chrome down jacket" class="product-card group rounded-3xl p-4 bg-white/10 backdrop-blur-2xl border border-white/20 transition-all duration-500 hover:bg-white/20 hover:border-sky-200/50 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(14,165,233,0.22)]">
+                        <div class="h-52 rounded-2xl bg-slate-950/35 flex items-center justify-center p-4 overflow-hidden">
+                            <img src="https://pngimg.com/uploads/jacket/jacket_PNG8058.png" alt="Orbit Chrome Jacket" class="h-full object-contain transition-transform duration-500 group-hover:scale-110 group-hover:rotate-2">
+                        </div>
+                        <div class="pt-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs text-sky-200 italic">
+                                <span>CHROME</span>
+                                <span>NEW</span>
+                            </div>
+                            <h3 class="font-editorial text-2xl font-bold italic text-white">Orbit Chrome</h3>
+                            <p class="text-xs text-slate-300 italic">Moon gloss puffer</p>
+                            <p class="pt-2 text-sm font-semibold italic text-white">$1,199.99</p>
+                        </div>
+                    </article>
+
+                    <!-- 3 -->
+                    <article data-name="stealth black shield parka" class="product-card group rounded-3xl p-4 bg-white/10 backdrop-blur-2xl border border-white/20 transition-all duration-500 hover:bg-white/20 hover:border-sky-200/50 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(14,165,233,0.22)]">
+                        <div class="h-52 rounded-2xl bg-slate-950/35 flex items-center justify-center p-4 overflow-hidden">
+                            <img src="https://pngimg.com/uploads/jacket/jacket_PNG8044.png" alt="Stealth Black Parka" class="h-full object-contain transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-2">
+                        </div>
+                        <div class="pt-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs text-sky-200 italic">
+                                <span>SHIELD</span>
+                                <span>-20%</span>
+                            </div>
+                            <h3 class="font-editorial text-2xl font-bold italic text-white">Stealth Black</h3>
+                            <p class="text-xs text-slate-300 italic">Heavy storm coat</p>
+                            <p class="pt-2 text-sm font-semibold italic text-white">$1,050.00</p>
+                        </div>
+                    </article>
+
+                    <!-- 4 -->
+                    <article data-name="glacier mist insulated jacket" class="product-card group rounded-3xl p-4 bg-white/10 backdrop-blur-2xl border border-white/20 transition-all duration-500 hover:bg-white/20 hover:border-sky-200/50 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(14,165,233,0.22)]">
+                        <div class="h-52 rounded-2xl bg-slate-950/35 flex items-center justify-center p-4 overflow-hidden">
+                            <img src="https://pngimg.com/uploads/hoodie/hoodie_PNG27.png" alt="Glacier Mist Hoodie" class="h-full object-contain transition-transform duration-500 group-hover:scale-110 group-hover:rotate-2">
+                        </div>
+                        <div class="pt-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs text-sky-200 italic">
+                                <span>THERMAL</span>
+                                <span>-10%</span>
+                            </div>
+                            <h3 class="font-editorial text-2xl font-bold italic text-white">Glacier Mist</h3>
+                            <p class="text-xs text-slate-300 italic">Fleece lined layer</p>
+                            <p class="pt-2 text-sm font-semibold italic text-white">$420.00</p>
+                        </div>
+                    </article>
+
+                    <!-- 5 -->
+                    <article data-name="polar gloss ski coat" class="product-card group rounded-3xl p-4 bg-white/10 backdrop-blur-2xl border border-white/20 transition-all duration-500 hover:bg-white/20 hover:border-sky-200/50 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(14,165,233,0.22)]">
+                        <div class="h-52 rounded-2xl bg-slate-950/35 flex items-center justify-center p-4 overflow-hidden">
+                            <img src="https://pngimg.com/uploads/jacket/jacket_PNG8037.png" alt="Polar Gloss Coat" class="h-full object-contain transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-2">
+                        </div>
+                        <div class="pt-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs text-sky-200 italic">
+                                <span>ALPINE</span>
+                                <span>HOT</span>
+                            </div>
+                            <h3 class="font-editorial text-2xl font-bold italic text-white">Polar Gloss</h3>
+                            <p class="text-xs text-slate-300 italic">Blue gloss puffer</p>
+                            <p class="pt-2 text-sm font-semibold italic text-white">$780.00</p>
+                        </div>
+                    </article>
+
+                    <!-- 6 -->
+                    <article data-name="icefield snow boots" class="product-card group rounded-3xl p-4 bg-white/10 backdrop-blur-2xl border border-white/20 transition-all duration-500 hover:bg-white/20 hover:border-sky-200/50 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(14,165,233,0.22)]">
+                        <div class="h-52 rounded-2xl bg-slate-950/35 flex items-center justify-center p-4 overflow-hidden">
+                            <img src="https://pngimg.com/uploads/boots/boots_PNG7806.png" alt="Icefield Snow Boots" class="h-full object-contain transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
+                        </div>
+                        <div class="pt-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs text-sky-200 italic">
+                                <span>BOOTS</span>
+                                <span>-25%</span>
+                            </div>
+                            <h3 class="font-editorial text-2xl font-bold italic text-white">Icefield Boots</h3>
+                            <p class="text-xs text-slate-300 italic">Grip sole winter boot</p>
+                            <p class="pt-2 text-sm font-semibold italic text-white">$360.00</p>
+                        </div>
+                    </article>
+
+                    <!-- 7 -->
+                    <article data-name="nordic knit beanie cap" class="product-card group rounded-3xl p-4 bg-white/10 backdrop-blur-2xl border border-white/20 transition-all duration-500 hover:bg-white/20 hover:border-sky-200/50 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(14,165,233,0.22)]">
+                        <div class="h-52 rounded-2xl bg-slate-950/35 flex items-center justify-center p-4 overflow-hidden">
+                            <img src="Новая папка/cap.jpg" alt="Nordic Knit Cap" class="h-full object-contain transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">
+                        </div>
+                        <div class="pt-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs text-sky-200 italic">
+                                <span>HEADWEAR</span>
+                                <span>SALE</span>
+                            </div>
+                            <h3 class="font-editorial text-2xl font-bold italic text-white">Nordic Cap</h3>
+                            <p class="text-xs text-slate-300 italic">Merino wool crown</p>
+                            <p class="pt-2 text-sm font-semibold italic text-white">$125.00</p>
+                        </div>
+                    </article>
+
+                    <!-- 8 -->
+                    <article data-name="summit insulated gloves" class="product-card group rounded-3xl p-4 bg-white/10 backdrop-blur-2xl border border-white/20 transition-all duration-500 hover:bg-white/20 hover:border-sky-200/50 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(14,165,233,0.22)]">
+                        <div class="h-52 rounded-2xl bg-slate-950/35 flex items-center justify-center p-4 overflow-hidden">
+                            <img src="Новая папка/gloves.jpg" alt="Summit Gloves" class="h-full object-contain transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
+                        </div>
+                        <div class="pt-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs text-sky-200 italic">
+                                <span>GEAR</span>
+                                <span>NEW</span>
+                            </div>
+                            <h3 class="font-editorial text-2xl font-bold italic text-white">Summit Gloves</h3>
+                            <p class="text-xs text-slate-300 italic">Windproof alpine pair</p>
+                            <p class="pt-2 text-sm font-semibold italic text-white">$190.00</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 4-RASM: MANIFEST / CHEGIRMALAR (Old Money + Editorial shrift uyg'unligi) -->
+            <section id="manifest" class="rounded-3xl bg-white/10 backdrop-blur-2xl border border-white/20 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-8 space-y-2">
+                    <p id="chegirmalar" class="text-xs uppercase tracking-[0.25em] text-sky-200 italic">
+                        Built for cold · Made for height · Forged to last
+                    </p>
+                    <h2 class="font-editorial text-3xl sm:text-5xl font-bold italic text-white">
+                        <span class="font-script text-4xl sm:text-5xl text-sky-200 pr-2">Old Money</span>
+                        Qishki Arxiv Chegirmalari — 25% gacha
+                    </h2>
+                </div>
+                <div class="lg:col-span-4 flex lg:justify-end">
+                    <a href="#footer-aloqa" class="w-full sm:w-auto text-center px-7 py-3.5 rounded-2xl bg-sky-200 text-slate-950 font-bold italic uppercase tracking-wider text-sm transition-all duration-300 hover:bg-white hover:scale-105">
+                        Aloqaga chiqish
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         3-RASM: FOOTER QISM (Tepa, past, chap, o'ngdan video ko'rinib
+         turadigan ochiq shisha ramka + aloqa ikonkalari)
+         ========================================================= -->
+    <footer id="footer-aloqa" class="relative z-10 px-3 sm:px-6 lg:px-10 pt-2 pb-8 sm:pb-12">
+        <div class="max-w-7xl mx-auto rounded-[2rem] bg-slate-950/45 backdrop-blur-2xl border border-white/25 shadow-[0_20px_60px_rgba(0,0,0,0.65)] p-6 sm:p-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <div class="space-y-2">
+                    <p class="font-script text-4xl text-sky-200">Artic 01</p>
+                    <p class="font-editorial text-lg italic text-slate-200">
+                        Sovuq iqlim uchun yaratilgan klassik siluetlar.
+                    </p>
+                </div>
+
+                <div class="space-y-2 text-sm italic text-slate-200/90">
+                    <p class="text-xs uppercase tracking-widest text-sky-200/80">Manzil va vaqt</p>
+                    <p>Navoiy / Toshkent · 10:00 – 22:00</p>
+                    <p>+998 90 000 00 00 · hello@artic01.uz</p>
+                </div>
+
+                <!-- Aloqaga chiqish ikonkalari -->
+                <div class="space-y-3 md:text-right">
+                    <p class="text-xs uppercase tracking-widest text-sky-200/80 italic">Aloqa kanallari</p>
+                    <div class="flex md:justify-end items-center gap-3">
+                        <a href="https://t.me" target="_blank" rel="noreferrer" aria-label="Telegram" class="p-3 rounded-2xl bg-white/10 border border-white/20 text-white transition-all duration-300 hover:bg-sky-300 hover:text-slate-950 hover:-translate-y-1">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" class="p-3 rounded-2xl bg-white/10 border border-white/20 text-white transition-all duration-300 hover:bg-sky-300 hover:text-slate-950 hover:-translate-y-1">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                        </a>
+                        <a href="tel:+998900000000" aria-label="Telefon" class="p-3 rounded-2xl bg-white/10 border border-white/20 text-white transition-all duration-300 hover:bg-sky-300 hover:text-slate-950 hover:-translate-y-1">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const burgerBtn = document.getElementById('hamburger-btn');
+        const mobileSearchToggle = document.getElementById('mobile-search-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const burgerOpen = document.getElementById('burger-open');
+        const burgerClose = document.getElementById('burger-close');
+
+        function toggleDrawer(focusSearch = false) {
+            mobileDrawer.classList.toggle('hidden');
+            burgerOpen.classList.toggle('hidden');
+            burgerClose.classList.toggle('hidden');
+            if (focusSearch && !mobileDrawer.classList.contains('hidden')) {
+                document.getElementById('search-mobile').focus();
+            }
+        }
+
+        burgerBtn?.addEventListener('click', () => toggleDrawer(false));
+        mobileSearchToggle?.addEventListener('click', () => toggleDrawer(true));
+
+        const searchDesktop = document.getElementById('search-desktop');
+        const searchMobile = document.getElementById('search-mobile');
+        const cards = document.querySelectorAll('.product-card');
+        const statusEl = document.getElementById('search-status');
+
+        function filterCards(query) {
+            const q = query.trim().toLowerCase();
+            let visible = 0;
+            cards.forEach((card) => {
+                const match = card.dataset.name.includes(q);
+                card.classList.toggle('hidden', !match);
+                if (match) visible += 1;
+            });
+            statusEl.textContent = q
+                ? `"${query}" bo'yicha ${visible} ta model topildi`
+                : '8 ta model ko\'rsatilmoqda';
+        }
+
+        searchDesktop?.addEventListener('input', (e) => {
+            if (searchMobile) searchMobile.value = e.target.value;
+            filterCards(e.target.value);
+        });
+
+        searchMobile?.addEventListener('input', (e) => {
+            if (searchDesktop) searchDesktop.value = e.target.value;
+            filterCards(e.target.value);
+        });
+    </script>
+</body>
+</html>
